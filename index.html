@@ -3,37 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OhmCraft: warsztat na płytce</title>
+    <title>Breadboards</title>
     <meta name="robots" content="noindex" />
-    <meta name="description" content="Gra, w której uczysz się elektroniki, składając prawdziwe układy na płytce stykowej. Od pierwszego kabla do syntezatora." />
-    <meta name="theme-color" content="#3d7562" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-    <link rel="apple-touch-icon" href="./icon-192.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="canonical" href="https://elektryk-andrzej.github.io/breadboards/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="OhmCraft" />
-    <meta property="og:title" content="OhmCraft: warsztat na płytce" />
-    <meta property="og:description" content="Zbuduj lampkę, sejf i syntezator z prawdziwych części. Bez instalowania, od razu w przeglądarce." />
-    <meta property="og:url" content="https://elektryk-andrzej.github.io/ohmcraft/" />
-    <meta property="og:image" content="https://elektryk-andrzej.github.io/ohmcraft/cover.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Napis OhmCraft ułożony z części na płytce stykowej" />
+    <meta property="og:title" content="Breadboards: warsztat na płytce" />
+    <meta property="og:url" content="https://elektryk-andrzej.github.io/breadboards/" />
+    <meta property="og:image" content="https://elektryk-andrzej.github.io/breadboards/cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- The green mat is there from the first moment, so nothing flashes white before the game comes -->
-    <style>
-      #root { background: #3d7562; }
-      .first-light { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-      .first-light i { width: 13px; height: 13px; margin: 0 7px; border-radius: 50%; background: #2f5c4c; animation: first-light 1.1s infinite; }
-      .first-light i:nth-child(2) { animation-delay: 0.16s; }
-      .first-light i:nth-child(3) { animation-delay: 0.32s; }
-      @keyframes first-light { 0%, 60%, 100% { background: #2f5c4c; } 25% { background: #ffd84d; box-shadow: 0 0 16px #ffd84d; } }
-    </style>
-    <script type="module" crossorigin src="./assets/index-CRKcvRE1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CN7OEn5P.css">
+    <!-- The game has moved. A link to a mission or with somebody's progress keeps its ending. -->
+    <script>
+      const go = () => location.replace('../breadboards/' + location.search + location.hash);
+      // The worker of the old address is swapped for one that cleans up after itself
+      const old = navigator.serviceWorker && navigator.serviceWorker.getRegistration('./');
+      if (old) old.then((r) => r && r.update()).catch(() => {}).then(go);
+      else go();
+      setTimeout(go, 1500);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=../breadboards/" /></noscript>
+    <style>body { background: #3d7562; color: #fff; font: 700 20px sans-serif; text-align: center; padding-top: 40vh; } a { color: #fff; }</style>
   </head>
-  <body>
-    <div id="root"><div class="first-light" aria-hidden="true"><i></i><i></i><i></i></div></div>
-    <noscript>OhmCraft potrzebuje JavaScriptu. / OhmCraft needs JavaScript.</noscript>
-  </body>
+  <body><a href="../breadboards/">Breadboards</a></body>
 </html>
